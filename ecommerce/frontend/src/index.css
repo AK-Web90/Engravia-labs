@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #D4AF37;
+  --gold-light: #F5E6B3;
+  --gold-dark: #B8860B;
+  --gold-bright: #FFD700;
+  --black: #0D0D0D;
+  --black-2: #1A1A1A;
+  --black-3: #111111;
+  --gray-dark: #2a2a2a;
+  --cream: #F5E6B3;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--black);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, #B8860B 0%, #D4AF37 40%, #FFD700 60%, #D4AF37 80%, #B8860B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.font-cinzel { font-family: 'Cinzel', serif; }
+.font-poppins { font-family: 'Poppins', sans-serif; }
+
+/* Gold divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+}
+
+/* Gold border */
+.gold-border { border: 1px solid rgba(212, 175, 55, 0.4); }
+.gold-border-bright { border: 1px solid #D4AF37; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+
+/* Ornamental corner style */
+.luxury-card {
+  background: #1A1A1A;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  position: relative;
+}
+.luxury-card::before, .luxury-card::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #D4AF37;
+  border-style: solid;
+}
+.luxury-card::before { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+.luxury-card::after  { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+/* Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, #B8860B, #D4AF37, #FFD700, #D4AF37, #B8860B);
+  background-size: 200% auto;
+  color: #0D0D0D;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background-position 0.4s, transform 0.2s;
+  font-size: 12px;
+}
+.btn-gold:hover { background-position: right center; transform: translateY(-1px); }
+
+.btn-gold-outline {
+  background: transparent;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 12px;
+}
+.btn-gold-outline:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: #FFD700;
+  color: #FFD700;
+}
+
+/* Input luxury style */
+.luxury-input {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.luxury-input:focus { border-color: #D4AF37; }
+.luxury-input::placeholder { color: rgba(255,255,255,0.3); }
+
+/* Section heading ornament */
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  text-align: center;
+  color: #D4AF37;
+  letter-spacing: 0.08em;
+}
+
+/* Badge */
+.badge-gold {
+  background: rgba(212,175,55,0.15);
+  border: 1px solid rgba(212,175,55,0.5);
+  color: #D4AF37;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.6s ease-out forwards; }
+
+/* Noise texture overlay */
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
